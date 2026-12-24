@@ -32,6 +32,26 @@
             max-width: 600px;
             margin: 0 auto;
         }
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background-color: #161616;
+        }
+        .filter-buttons button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .filter-buttons button:hover,
+        .filter-buttons button.active {
+            background-color: #ff4081;
+        }
         section {
             padding: 40px 20px;
         }
@@ -66,8 +86,16 @@
         <p>مرحباً بك في عالم الإبداع البصري. أنا متخصص في تحويل الأفكار إلى تجارب مرئية لا تُنسى. أجمع بين فن المونتاج لقص الحكايات، وقوة الجرافيك ديزاين في بناء الهوية، وحيوية الموشن جرافيك لبث الحياة في الحركة.</p>
     </header>
 
+    <div class="filter-buttons">
+        <button data-category="all" class="active">الكل</button>
+        <button data-category="quran">القرآن الكريم</button>
+        <button data-category="montage">المونتاج العام</button>
+        <button data-category="design">الجرافيك ديزاين</button>
+        <button data-category="motion">الموشن جرافيك</button>
+    </div>
+
     <!-- 1. القرآن الكريم -->
-    <section>
+    <section data-category="quran">
         <h2>مونتاج القرآن الكريم</h2>
         <div class="portfolio-grid">
             <div class="placeholder-box">مساحة فيديو القرآن الكريم 01</div>
@@ -76,7 +104,7 @@
     </section>
 
     <!-- 2. المونتاج العام -->
-    <section>
+    <section data-category="montage">
         <h2>المونتاج العام (ريلز ويوتيوب)</h2>
         <div class="portfolio-grid">
             <div class="placeholder-box">مساحة فيديو عام 01</div>
@@ -85,7 +113,7 @@
     </section>
 
     <!-- 3. الجرافيك ديزاين -->
-    <section>
+    <section data-category="design">
         <h2>الجرافيك ديزاين</h2>
         <div class="portfolio-grid">
             <div class="placeholder-box">مساحة صورة/تصميم 01</div>
@@ -94,30 +122,35 @@
     </section>
 
     <!-- 4. الموشن جرافيك -->
-    <section>
+    <section data-category="motion">
         <h2>الموشن جرافيك</h2>
         <div class="portfolio-grid">
             <div class="placeholder-box">مساحة فيديو موشن 01</div>
             <div class="placeholder-box">مساحة فيديو موشن 02</div>
         </div>
     </section>
-<script>
-    const buttons = document.querySelectorAll('button');
-    const sections = document.querySelectorAll('section');
 
-    buttons.forEach(button => {
-        button.addEventListener('click', () => {
-            const category = button.dataset.category;
+    <script>
+        const buttons = document.querySelectorAll('.filter-buttons button');
+        const sections = document.querySelectorAll('section');
 
-            sections.forEach(section => {
-                if (category === 'all' || section.dataset.category === category) {
-                    section.style.display = 'block';
-                } else {
-                    section.style.display = 'none';
-                }
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة التحديد عن باقي الأزرار
+                buttons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const category = button.dataset.category;
+
+                sections.forEach(section => {
+                    if (category === 'all' || section.dataset.category === category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
             });
         });
-    });
-</script>
+    </script>
 </body>
 </html>
