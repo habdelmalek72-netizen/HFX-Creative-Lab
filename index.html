@@ -101,6 +101,23 @@
             <div class="placeholder-box">مساحة فيديو موشن 02</div>
         </div>
     </section>
+<script>
+    const buttons = document.querySelectorAll('button');
+    const sections = document.querySelectorAll('section');
 
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.dataset.category;
+
+            sections.forEach(section => {
+                if (category === 'all' || section.dataset.category === category) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
 </body>
 </html>
